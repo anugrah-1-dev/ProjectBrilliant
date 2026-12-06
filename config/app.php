@@ -59,6 +59,8 @@ return [
 
     'asset_url' => env('ASSET_URL'),
 
+    'invoice_unique_code' => env('KODE_UNIK', '224'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

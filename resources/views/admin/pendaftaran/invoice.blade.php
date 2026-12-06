@@ -16,6 +16,7 @@
         <div class="d-flex justify-content-between border-bottom pb-3 mb-4">
             <div>
                 <h2 class="mb-1">INVOICE</h2>
+                <div>ID Invoice: <strong>{{ $invoiceId }}</strong></div>
                 <div>No. Transaksi: <strong>{{ $pendaftaran->trx_id }}</strong></div>
             </div>
             <div class="text-right">

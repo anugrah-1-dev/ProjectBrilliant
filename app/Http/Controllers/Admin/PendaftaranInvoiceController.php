@@ -136,6 +136,7 @@ class PendaftaranInvoiceController extends Controller
 
         return view('admin.pendaftaran.invoice', [
             'pendaftaran' => $pendaftaran,
+            'invoiceId' => sprintf('INV-%s-%s', $pendaftaran->trx_id, config('app.invoice_unique_code')),
             'programName' => $programName,
             'periodLabel' => $periodDate ? Carbon::parse($periodDate)->translatedFormat('d F Y') : '-',
             'items' => $items,
