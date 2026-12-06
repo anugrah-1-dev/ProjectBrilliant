@@ -140,6 +140,13 @@
                                 </td>
                                 <td>
                                     <div class="btn-group btn-group-sm">
+                                        @if (auth()->user()->hasRole('admin') && $data->status === 'diterima')
+                                            <a href="{{ route('admin.pendaftaran.camp.invoice', $data->id) }}"
+                                                class="btn btn-success btn-sm" title="Cetak Invoice" target="_blank"
+                                                style="width: 38px; height: 38px;">
+                                                <i class="fas fa-file-invoice"></i>
+                                            </a>
+                                        @endif
                                         <!-- Edit Status Button -->
                                         <button type="button" class="btn btn-primary btn-sm"
                                             data-bs-toggle="modal"

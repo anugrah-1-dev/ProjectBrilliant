@@ -79,6 +79,11 @@
                             <h4 class="mb-0"><i class="bi bi-credit-card-fill"></i> Selesaikan Pembayaran Anda</h4>
                         </div>
                         <div class="card-body p-4">
+                            @if (in_array($pendaftaran->status, ['pending', 'validasi'], true))
+                                <div class="alert alert-info" role="status">
+                                    Pendaftaran Anda menunggu persetujuan admin. Invoice hanya dapat dicetak oleh admin setelah disetujui.
+                                </div>
+                            @endif
                             {{-- Detail Pendaftaran --}}
                             <div class="payment-details text-center mb-4">
                                 <h5 class="mb-3">Detail Pendaftaran</h5>

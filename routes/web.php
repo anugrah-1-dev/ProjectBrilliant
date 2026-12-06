@@ -25,6 +25,7 @@ use App\Http\Controllers\CampController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\Admin\PendaftaranProgramCampController;
+use App\Http\Controllers\Admin\PendaftaranInvoiceController;
 use App\Http\Controllers\PendaftranCampController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\TrackingController;
@@ -280,6 +281,13 @@ Route::middleware(['auth', 'role:admin|officer'])->prefix('admin')->name('admin.
     Route::put('/pendaftaran/camp/{id}', [PendaftaranProgramCampController::class, 'update'])->name('pendaftaran.camp.update');
     Route::delete('/pendaftaran/camp/{id}', [PendaftaranProgramCampController::class, 'destroy'])->name('pendaftaran.camp.destroy');
     Route::get('/pendaftaran/camp/{id}/bukti', [PendaftaranProgramCampController::class, 'showBukti'])->name('pendaftaran.camp.bukti');
+
+    // Invoice hanya dapat diakses admin setelah pendaftaran disetujui.
+    Route::middleware('role:admin')->prefix('pendaftaran')->name('pendaftaran.')->group(function () {
+        Route::get('/online/{id}/invoice', [PendaftaranInvoiceController::class, 'online'])->name('online.invoice');
+        Route::get('/offline/{id}/invoice', [PendaftaranInvoiceController::class, 'offline'])->name('offline.invoice');
+        Route::get('/camp/{id}/invoice', [PendaftaranInvoiceController::class, 'camp'])->name('camp.invoice');
+    });
 
 
     //periods

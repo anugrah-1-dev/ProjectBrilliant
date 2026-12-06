@@ -208,6 +208,12 @@
                                 {{-- KOLOM AKSI --}}
                                 <td>
                                     <div class="btn-group btn-group-sm">
+                                        @if (auth()->user()->hasRole('admin') && $data->status === 'diterima')
+                                            <a href="{{ route('admin.pendaftaran.offline.invoice', $data->id) }}"
+                                                class="btn btn-success btn-action" title="Cetak Invoice" target="_blank">
+                                                <i class="fas fa-file-invoice"></i>
+                                            </a>
+                                        @endif
                                         {{-- Tombol Show muncul hanya jika ada add-ons --}}
                                         @if ($data->caterings->count() > 0 || $data->laundries->count() > 0 || $data->holidays->count() > 0)
                                             <a href="{{ route('admin.pendaftaran.offline.show', $data->id) }}"

@@ -186,6 +186,12 @@
                             </td>
                             <td>
                                 <div class="btn-group btn-group-sm">
+                                    @if (auth()->user()->hasRole('admin') && $data->status === 'diterima')
+                                        <a href="{{ route('admin.pendaftaran.online.invoice', $data->id) }}"
+                                            class="btn btn-success btn-action" title="Cetak Invoice" target="_blank">
+                                            <i class="fas fa-file-invoice"></i>
+                                        </a>
+                                    @endif
                                     <a href="{{ route('admin.pendaftaran.online.edit', $data->id) }}"
                                         class="btn btn-primary btn-action" title="Edit Status">
                                         <i class="fas fa-pencil-alt"></i>

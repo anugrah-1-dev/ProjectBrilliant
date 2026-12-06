@@ -24,7 +24,12 @@
                         <p class="text-muted">Terima kasih telah mendaftar untuk program <strong>{{ $pendaftaran->program->nama }}</strong>.</p>
                         <hr>
                         <div class="instruction-box my-4">
-                            <h5>Langkah Selanjutnya</h5>
+                            @if (in_array($pendaftaran->status, ['pending', 'validasi'], true))
+                                <h5>Menunggu Persetujuan</h5>
+                                <p>Pendaftaran Anda sedang menunggu persetujuan admin. Invoice hanya dapat dicetak oleh admin setelah pendaftaran disetujui.</p>
+                            @endif
+                            <hr>
+                            <h5>Informasi Pembayaran</h5>
                             <p>Silakan selesaikan pembayaran Anda secara tunai di kantor kami.</p>
                             <div class="alert alert-info">
                                 <p class="mb-1">Harap tunjukkan atau sebutkan <strong>ID Transaksi</strong> Anda kepada staf kami:</p>
