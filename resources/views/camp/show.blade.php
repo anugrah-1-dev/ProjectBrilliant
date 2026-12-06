@@ -87,34 +87,7 @@
             <h1 class="display-4 fw-bold text-dark mb-3">{{ $program->nama }}</h1>
 
 
-            <p class="lead text-muted mb-3">Pilih Durasi programmu dan isi formulir pendaftaran Camp Yang kamu pilih</p>
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#videoModal">
-                Lihat Tutorial Pendaftaran Camp BIE+
-            </button>
-        </div>
-
-        <!-- Modal -->
-        <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
-
-            <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h2 class="modal-title text-center w-100" id="videoModalLabel">
-                            Tutorial Pendaftaran Camp BIE+
-                        </h2>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body d-flex justify-content-center">
-                        <div class="sosmed-card-video" style="max-width: 560px; width: 100%;">
-                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/sIAlnVkQTuc"
-                                title="YouTube video player" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen>
-                            </iframe>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <p class="lead text-muted mb-3">Informasi program, fasilitas, lokasi, dan pilihan paket Camp.</p>
         </div>
 
 
@@ -406,234 +379,39 @@
             }
         </style>
 
-        <!-- Registration Form Section -->
-        <div class="card border-0 shadow-sm mb-4 mb-lg-5">
+        <section class="card border-0 shadow-sm mb-4 mb-lg-5">
             <div class="card-header bg-primary text-white py-3">
-                <h3 class="fw-bold mb-0 text-center">Formulir Registrasi Camp BIEPLUS</h3>
+                <h3 class="fw-bold mb-0 text-center">Informasi Paket Durasi</h3>
             </div>
             <div class="card-body p-3 p-lg-4">
+                <div class="alert alert-info text-center" role="status">
+                    Halaman ini hanya menampilkan informasi Camp. Pendaftaran online tidak tersedia.
+                </div>
 
-                <form id="pendaftaranForm" action="{{ route('camp.pendaftaran.store', $program->id) }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="program_id" value="{{ $program->id }}">
+                @php
+                    $durasiOptions = [
+                        ['label' => 'Per Hari', 'harga' => $program->harga_perhari],
+                        ['label' => '1 Minggu', 'harga' => $program->harga_satu_minggu],
+                        ['label' => '2 Minggu', 'harga' => $program->harga_dua_minggu],
+                        ['label' => '3 Minggu', 'harga' => $program->harga_tiga_minggu],
+                        ['label' => '1 Bulan', 'harga' => $program->harga_satu_bulan],
+                        ['label' => '2 Bulan', 'harga' => $program->harga_dua_bulan],
+                        ['label' => '3 Bulan', 'harga' => $program->harga_tiga_bulan],
+                    ];
+                @endphp
 
-                    <div class="row g-3 mb-4">
-                        <div class="col-12 col-md-6">
-                            <label for="nama_lengkap" class="form-label fw-semibold">Nama Lengkap</label>
-                            <input type="text" name="nama_lengkap" id="nama_lengkap" class="form-control form-control-lg" required>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label for="email" class="form-label fw-semibold">Email</label>
-                            <input type="email" name="email" id="email" class="form-control form-control-lg" required>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label for="no_hp" class="form-label fw-semibold">No HP</label>
-                            <input type="text" name="no_hp" id="no_hp" class="form-control form-control-lg" required>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label for="asal_kota" class="form-label fw-semibold">Alamat</label>
-                            <input type="text" id="asal_kota" name="asal_kota" class="form-control form-control-lg"
-                                required>
-
-
-
-                        </div>
-
-                        <div class="col-12 col-md-6">
-                            <label for="gender" class="form-label fw-semibold">Jenis Kelamin</label>
-                            <select name="gender" id="gender" class="form-select form-select-lg" required>
-                                <option value="">-- Pilih Jenis Kelamin--</option>
-                                <option value="putra">Putra</option>
-                                <option value="putri">Putri</option>
-                            </select>
-                        </div>
-
-                        @php
-                            $today = \Carbon\Carbon::now('Asia/Jakarta')->toDateString(); // format: '2025-07-27'
-                        @endphp
-
-                        <div class="col-12 col-md-6">
-                            <label for="period_id" class="form-label fw-semibold">Periode </label>
-                            <select name="period_id" id="period_id" class="form-select form-select-lg" required>
-                                <option value="">-- Pilih Periode --</option>
-                                @foreach ($periods as $period)
-                                    @php
-                                        $periodDate = \Carbon\Carbon::parse($period->date)->toDateString();
-                                    @endphp
-
-                                    {{-- hanya tampilkan period yang >= hari ini --}}
-                                    @if ($periodDate >= $today)
-                                        <option value="{{ $period->id }}" {{ $periodDate == $today ? 'selected' : '' }}>
-                                            Periode:
-                                            {{ \Carbon\Carbon::parse($period->date)->translatedFormat('d M Y') }}
-                                            {{ $periodDate == $today ? '(Aktif Hari Ini)' : '' }}
-                                        </option>
-                                    @endif
-                                @endforeach
-                            </select>
-                        </div>
-
-
-
-                        <div class="row">
-                            <!-- JavaScript untuk menampilkan/sembunyikan form bank -->
-                            <div class="col-12 col-md-6 mt-3">
-                                <label for="payment_type" class="form-label fw-semibold">Jenis
-                                    Pembayaran</label>
-                                <select name="payment_type" id="payment_type" class="form-select form-select-lg" required>
-                                    <option value="">-- Pilih Jenis Pembayaran --</option>
-                                    <option value="tunai" {{ old('payment_type') == 'tunai' ? 'selected' : '' }}>
-                                        Tunai</option>
-                                    <option value="nontunai" {{ old('payment_type') == 'nontunai' ? 'selected' : '' }}>
-                                        NonTunai
-                                    </option>
-                                </select>
-                            </div>
-
-                            <div class="col-12 col-md-6 mt-3" id="bankForm" style="display: none;">
-                                <label for="bank_id" class="form-label fw-semibold">Pilih Bank</label>
-                                <select name="bank_id" id="bank_id" class="form-select form-select-lg">
-                                    <option value="">-- Pilih Bank --</option>
-                                    @foreach ($banks as $bank)
-                                        <option value="{{ $bank->id }}" {{ old('bank_id') == $bank->id ? 'selected' : '' }}>
-                                            {{ $bank->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="col-12 col-md-6 mt-3 bukti-section" style="display:none;">
-                                <label for="bukti_pembayaran" class="form-label fw-semibold">Upload Bukti
-                                    Pembayaran</label>
-                                <input type="file" name="bukti_pembayaran" id="bukti_pembayaran" class="form-control"
-                                    accept="image/*" />
-                            </div>
-
-                            <script>
-                                document.getElementById('payment_type').addEventListener('change', function () {
-                                    const bankForm = document.getElementById('bankForm');
-                                    if (this.value === 'nontunai') {
-                                        bankForm.style.display = 'block';
-                                        document.getElementById('bank_id').setAttribute('required', 'required');
-                                    } else {
-                                        bankForm.style.display = 'none';
-                                        document.getElementById('bank_id').removeAttribute('required');
-                                        document.getElementById('bank_id').value = '';
-                                    }
-                                });
-
-                                document.addEventListener('DOMContentLoaded', function () {
-                                    document.getElementById('payment_type').dispatchEvent(new Event('change'));
-                                });
-                            </script>
-
-                            <div class="col-12">
-                                <label class="form-label fw-semibold d-block mb-2" for="perhari">Paket Durasi</label>
-                                <div class="duration-options-container">
-                                    @php
-                                        $durasiOptions = [
-                                            'perhari' => [
-                                                'label' => 'Per Hari',
-                                                'harga' => $program->harga_perhari,
-                                            ],
-                                            'satu_minggu' => [
-                                                'label' => '1 Minggu',
-                                                'harga' => $program->harga_satu_minggu,
-                                            ],
-                                            'dua_minggu' => [
-                                                'label' => '2 Minggu',
-                                                'harga' => $program->harga_dua_minggu,
-                                            ],
-                                            'tiga_minggu' => [
-                                                'label' => '3 Minggu',
-                                                'harga' => $program->harga_tiga_minggu,
-                                            ],
-                                            'satu_bulan' => [
-                                                'label' => '1 Bulan',
-                                                'harga' => $program->harga_satu_bulan,
-                                            ],
-                                            'dua_bulan' => [
-                                                'label' => '2 Bulan',
-                                                'harga' => $program->harga_dua_bulan,
-                                            ],
-                                            'tiga_bulan' => [
-                                                'label' => '3 Bulan',
-                                                'harga' => $program->harga_tiga_bulan,
-                                            ],
-                                          
-                                        ];
-                                    @endphp
-                                    @foreach ($durasiOptions as $key => $option)
-                                        @if ($option['harga'] > 0)
-                                            <div class="duration-option">
-                                                <input class="form-check-input d-none" type="radio" name="durasi_paket"
-                                                    id="{{ $key }}" value="{{ $key }}" required>
-                                                <label
-                                                    class="d-flex flex-column justify-content-center align-items-center p-3 rounded border text-center"
-                                                    for="{{ $key }}">
-                                                    <span class="fw-semibold">{{ $option['label'] }}</span>
-                                                    <small class="text-muted">Rp
-                                                        {{ number_format($option['harga']) }}</small>
-                                                </label>
-                                            </div>
-                                        @endif
-                                    @endforeach
+                <div class="row g-3">
+                    @foreach ($durasiOptions as $option)
+                        @if ($option['harga'] > 0)
+                            <div class="col-6 col-md-4">
+                                <div class="h-100 border rounded p-3 text-center">
+                                    <div class="fw-semibold">{{ $option['label'] }}</div>
+                                    <div class="text-primary fw-bold">Rp {{ number_format($option['harga'], 0, ',', '.') }}</div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="text-center mt-4">
-                            <button type="submit" class="btn btn-primary btn-lg px-4 px-lg-5 py-3 fw-semibold">
-                                <i class="fas fa-arrow-right me-2"></i> Proses Untuk Pemilihan Kamar
-                            </button>
-                        </div>
-                </form>
+                        @endif
+                    @endforeach
+                </div>
             </div>
-        </div>
-    </div>
-
-    <!-- jQuery UI CDN -->
-    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-    <script>
-        $(function () {
-            $.getJSON('/indonesia-indonesian.json', function (data) {
-                let kotaList = [];
-
-                // Gabungkan semua kota/kab dari semua provinsi jadi satu array
-                for (let provinsi in data) {
-                    kotaList = kotaList.concat(data[provinsi]);
-                }
-
-                // Inisialisasi autocomplete
-                $('#asal_kota').autocomplete({
-                    source: kotaList,
-                    minLength: 2
-                });
-            });
-        });
-    </script>
-    @if($stokHabis)
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const stok = {{ $program->stok }};
-                const form = document.getElementById('pendaftaranForm');
-
-                if (form) {
-                    form.addEventListener('submit', function (e) {
-                        if (stok === 0) {
-                            e.preventDefault();
-                            Swal.fire({
-                                icon: 'warning',
-                                title: 'Maaf!',
-                                text: 'Camp ini sudah penuh! Silahkan hubungi admin untuk informasi lebih lanjut',
-                            });
-                        }
-                    });
-                }
-            });
-        </script>
-    @endif
-
+        </section>
 @endsection

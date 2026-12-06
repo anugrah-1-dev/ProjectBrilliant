@@ -62,10 +62,6 @@ Route::get('/camp/{slug}/room', [CampController::class, 'room'])->name('camp.slu
 Route::get('/camp/{slug}', [CampController::class, 'show'])->name('camp.show');
 
 
-// Form pendaftaran awal
-Route::get('/camp/{program}/daftar', [PendaftranCampController::class, 'showForm'])->name('camp.pendaftaran.form');
-Route::post('/camp/{program}/daftar', [PendaftranCampController::class, 'store'])->name('camp.pendaftaran.store');
-
 // Halaman pilih kamar berdasarkan trx_id
 Route::get('/camp/room/{trx_id}', [PendaftranCampController::class, 'halamanKamar'])->name('camp.room');
 

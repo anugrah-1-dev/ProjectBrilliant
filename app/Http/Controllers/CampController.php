@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\ProgramCamp;
-use App\Models\Period;
 use App\Models\Rooms;
 use App\Models\PendaftaranProgramCamp;
 use Illuminate\Support\Facades\File;
@@ -23,12 +22,8 @@ class CampController extends Controller
     {
         $program = ProgramCamp::with('thumbnails')->where('slug', $slug)->firstOrFail();
         $facilities = !empty($program->fasilitas) ? explode(',', $program->fasilitas) : [];
-        $periods = Period::where('is_active', 1)->orderBy('date')->get();
-        $banks = Banks::all();
 
-        $stokHabis = $program->stok == 0; // <--- cek stok di sini
-
-        return view('camp.show', compact('program', 'facilities', 'periods', 'banks', 'stokHabis',));
+        return view('camp.show', compact('program', 'facilities'));
     }
 
 
